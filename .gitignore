@@ -1,6 +1,7 @@
 node_modules/
 src-tauri/target/
-*.key
 src-tauri/bin/
 sensors/bin/
 sensors/obj/
+*.key
+latest.json

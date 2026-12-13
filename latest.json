@@ -1,10 +1,10 @@
 {
-    "platforms":  {
-                      "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnZlcTdkTVE0dndNZGZDS3Evb3ljUkJqQXR0bjhUaC9sSFdoM0VpblRxK0hNRG1tdTRYblJBWXphakVsWXVlT0RwZjJKMThhajVlaTUvc01WNnlRSTRIVUNmRXdzSFFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTcyMzI4CWZpbGU6QXhpb21lXzEuMC4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMQp1Y3JMcFp0ZHRtV2RqcHpXdjBGb2ZETmFOMEt3akxjQzRVckpTcEU5eDhzbnZJWVNMbXlCdEY1QVJFV3NpOWQ4YThMajNZbjhQTlc2ZlRvbzVoRW1CZz09Cg==",
-                                             "url":  "https://github.com/SnipZox/axiom/releases/download/v1.0.1/Axiome_1.0.1_x64-setup.exe"
-                                         }
-                  },
-    "version":  "1.0.1",
-    "notes":  "Nouveautés de la version 1.0.1"
+  "version": "1.0.4",
+  "notes": "Test MAJ",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnZlcTdkTVE0djNkdEJiV1BjeXpZL05wMGIzUCsySFpIL0txbEJoOEFYbmEzc0wzS3pFVm5oSXN5RjFwQWZHVnkzMHRFMVNUR29iQzhaM2RWb29lM1h6bitDYnhaRmd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTc4MTI1CWZpbGU6QXhpb21lXzEuMC40X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuNApVSHh1TG5LME5KS0NVczJqZEQyblRKcTU4Z05ZQWN0MUN3TFNpTzNwWjY1SityTTdGeDkxTitBZERGbVRkeXZ0NFR3RGNWN05TbEdPNXY2bnpValFBdz09Cg==",
+      "url": "https://github.com/SnipZox/axiom/releases/download/v1.0.4/Axiome_1.0.4_x64-setup.exe"
+    }
+  }
 }

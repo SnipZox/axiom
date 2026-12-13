@@ -1,6 +1,6 @@
 {
   "productName": "Axiome",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "identifier": "fr.axiome.desktop",
   "build": {
     "frontendDist": "../ui"
@@ -35,6 +35,17 @@
         "languages": [
           "French"
         ]
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEJGMzhDNDc0QkJFQUJEN0EKUldSNnZlcTdkTVE0djN2Ly8wcjA2czh6NmU4SGdXVTRHNjBqOXAyVTdIaUFpVmRCQjdYS3NOcUkK",
+      "endpoints": [
+        "https://github.com/SnipZox/axiom/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "quiet"
       }
     }
   }

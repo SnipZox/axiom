@@ -232,6 +232,7 @@ fn start_helper(exe: PathBuf) -> R<Helper> {
 #[tauri::command(async)]
 pub fn sensors(app: AppHandle) -> R<serde_json::Value> {
     let mut slot = HELPER.lock().map_err(err)?;
+    if NO_HELPER.load(std::sync::atomic::Ordering::SeqCst) { return Err("mise à jour en cours".into()); }
     if slot.is_none() {
         *slot = Some(start_helper(app.path().resource_dir().map_err(err)?.join("sensors.exe"))?);
     }
@@ -272,4 +273,15 @@ pub fn open_settings(page: String) -> R<()> {
 pub fn open_url(url: String) -> R<()> {
     if !url.starts_with("https://github.com/SnipZox/axiom/") { return Err("Adresse refusée".into()); }
     cmd("explorer").arg(url).spawn().map(|_| ()).map_err(err)
+}
+
+// Libère sensors.exe pour que l'installeur puisse le remplacer.
+static NO_HELPER: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+#[tauri::command(async)]
+pub fn stop_sensors(stop: bool) {
+    NO_HELPER.store(stop, std::sync::atomic::Ordering::SeqCst);
+    if let Some(mut h) = HELPER.lock().ok().and_then(|mut slot| slot.take()) {
+        let _ = h.child.kill();
+        let _ = h.child.wait();
+    }
 }
