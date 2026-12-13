@@ -45,28 +45,19 @@ $('del').onclick = async () => {
   catch (e) { $('info').textContent = 'Erreur : ' + e }
 };
 
-// Écran de mise à jour maison : l'installeur tourne en mode silencieux.
-let update;
+// Nouvelle version : on renvoie vers la page GitHub.
+const newer = (a, b) => a.replace(/^v/, '').localeCompare(b, undefined, { numeric: true }) > 0;
 async function checkUpdate(manual) {
   try {
-    update = await window.__TAURI__.updater.check();
-    if (!update) { if (manual) $('upd').textContent = 'Tu as la dernière version.'; return }
-    $('ovTitle').textContent = 'Axiome ' + update.version; $('ovNotes').textContent = update.body || 'Une nouvelle version est prête.'; $('overlay').hidden = false;
-  } catch (e) { if (manual) $('upd').textContent = 'Mise à jour indisponible : ' + e }
+    const res = await fetch('https://api.github.com/repos/SnipZox/axiom/releases/latest'); if (!res.ok) throw 'erreur ' + res.status;
+    const rel = await res.json(), current = await window.__TAURI__.app.getVersion();
+    if (!newer(rel.tag_name, current)) { if (manual) $('upd').textContent = 'Tu as la dernière version.'; return }
+    $('ovTitle').textContent = 'Nouvelle version ' + rel.tag_name;
+    $('ovNotes').textContent = 'Télécharge le fichier qui finit par « setup.exe », ferme Axiome, puis lance-le.';
+    $('install').onclick = () => invoke('open_url', { url: rel.html_url }).catch(e => $('ovState').textContent = 'Erreur : ' + e);
+    $('overlay').hidden = false;
+  } catch (e) { if (manual) $('upd').textContent = 'Vérification impossible : ' + e }
 }
 $('check').onclick = () => checkUpdate(true);
-$('later').onclick = () => $('overlay').hidden = true;
-$('install').onclick = async () => {
-  $('install').disabled = $('later').disabled = true;
-  let total = 0, got = 0;
-  try {
-    await update.downloadAndInstall(e => {
-      if (e.event === 'Started') total = e.data.contentLength || 0;
-      if (e.event === 'Progress') { got += e.data.chunkLength; if (total) $('ovBar').value = 100 * got / total; $('ovState').textContent = `Téléchargement… ${(got / 1048576).toFixed(1)} Mo` }
-      if (e.event === 'Finished') $('ovState').textContent = 'Installation… Axiome va redémarrer.';
-    });
-    await window.__TAURI__.process.relaunch();
-  } catch (e) { $('ovState').textContent = 'Échec : ' + e; $('install').disabled = $('later').disabled = false }
-};
 window.__TAURI__.app.getVersion().then(v => $('version').textContent = v);
-try { if (localStorage.getItem('autoUp') !== 'false') checkUpdate(false) } catch { checkUpdate(false) }
+checkUpdate(false);

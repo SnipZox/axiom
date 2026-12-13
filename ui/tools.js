@@ -37,8 +37,13 @@ async function library() {
   fill('gList', shown.map(g => {
     const card = document.createElement('figure'), img = new Image(), menu = document.createElement('div');
     const icon = async () => { img.className = 'icon'; try { img.src = arts[g.exe] ??= await invoke('art', { path: g.exe }) } catch { img.src = 'logo.png' } };
-    if (g.image) invoke('art', { path: g.image }).then(u => img.src = u, icon);
-    else if (g.appid) { img.onerror = () => { img.onerror = null; icon() }; img.src = `https://cdn.cloudflare.steamstatic.com/steam/apps/${encodeURIComponent(g.appid)}/library_600x900.jpg` }
+    if (g.image?.startsWith('https:')) { img.onerror = () => { img.onerror = null; icon() }; img.src = g.image }
+    else if (g.image) invoke('art', { path: g.image }).then(u => img.src = u, icon);
+    else if (g.appid) {
+      const base = `https://cdn.cloudflare.steamstatic.com/steam/apps/${encodeURIComponent(g.appid)}/`;
+      img.onerror = () => { img.onerror = () => { img.onerror = null; icon() }; img.className = 'icon wide'; img.src = base + 'header.jpg' };
+      img.src = base + 'library_600x900.jpg';
+    }
     else icon();
     const toggle = k => async () => { g[k] = !g[k]; await save() };
     menu.className = 'menu'; menu.hidden = true;
@@ -58,12 +63,13 @@ async function library() {
   if (!shown.length) fill('gList', [Object.assign(document.createElement('p'), { textContent: 'Aucun jeu. Ajoute-en un ou lance la détection.' })]);
 }
 async function play(g) {
-  const apply = !!g.plan && await ask("Appliquer le profil d'alimentation du jeu, puis restaurer l'actuel à la fin ?");
+  const apply = !g.epic && !!g.plan && await ask("Appliquer le profil d'alimentation du jeu, puis restaurer l'actuel à la fin ?");
   const cpu = []; let ram = 0, temp = 0;
   const timer = setInterval(async () => { const s = await invoke('stats'); cpu.push(s.cpu); ram = Math.max(ram, s.ram_used); try { temp = Math.max(temp, (await invoke('sensors')).temp || 0) } catch {} }, 2000);
   note('Session en cours…');
   try {
     const sec = await invoke('play', { exe: g.exe, apply });
+    if (g.epic) return note('Jeu envoyé à Epic Games Launcher. Le suivi de session n’est pas disponible pour Epic.');
     const avg = cpu.length ? (cpu.reduce((a, b) => a + b) / cpu.length).toFixed(0) + ' %' : 'indisponible';
     const text = `${g.name} : ${Math.floor(sec / 60)} min ${sec % 60} s, processeur moyen ${avg}, mémoire maximale ${go(ram)} (PC entier), température GPU maximale ${temp ? temp.toFixed(0) + ' °C' : 'indisponible'}`;
     note(text); log(text);
@@ -79,9 +85,15 @@ $('addGame').onclick = safe(async () => {
 });
 $('detect').onclick = safe(async () => {
   note('Détection…');
-  const list = await invoke('games'), fresh = (await invoke('detect')).filter(f => !list.some(g => g.name === f.name));
-  if (fresh.length && await ask(`Ajouter ${fresh.length} jeux ?\n${fresh.slice(0, 15).map(g => g.name).join('\n')}`)) { await invoke('save_games', { list: list.concat(fresh) }); library() }
-  note(`${fresh.length} nouveaux jeux trouvés. Vérifie les chemins Steam, choisis automatiquement.`);
+  const found = await invoke('detect'), list = (await invoke('games')).filter(g => g.appid !== '228980');
+  const fresh = [];
+  for (const f of found) {
+    const old = list.find(g => g.name === f.name);
+    if (old) Object.assign(old, { epic: f.epic, appid: f.appid, image: old.image || f.image }); else fresh.push(f);
+  }
+  if (fresh.length && await ask(`Ajouter ${fresh.length} jeux ?\n${fresh.slice(0, 15).map(g => g.name).join('\n')}`)) list.push(...fresh);
+  await invoke('save_games', { list }); library();
+  note(`Détectés : ${found.filter(g => !g.epic).length} Steam, ${found.filter(g => g.epic).length} Epic.`);
 });
 $('folder').onclick = safe(async () => {
   const path = await dlg.open({ directory: true }); if (!path) return;

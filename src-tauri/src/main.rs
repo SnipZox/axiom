@@ -80,11 +80,10 @@ fn clean(app: State<App>) -> (u32, u64, u32) {
 
 fn main() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_dialog::init())
         .manage(App::default())
-        .invoke_handler(tauri::generate_handler![stats, scan, clean, tools::log, journal, report, gpu, processes, close, plans, set_plan, startup, toggle, folders, latency, games, save_games, detect, play, sensors, driver, elevate, cancel, art, open_settings])
+        .invoke_handler(tauri::generate_handler![stats, scan, clean, tools::log, journal, report, gpu, processes, close, plans, set_plan, startup, toggle, folders, latency, games, save_games, detect, play, sensors, driver, elevate, cancel, art, open_settings, open_url])
         .run(tauri::generate_context!())
         .expect("impossible de démarrer Axiome");
 }

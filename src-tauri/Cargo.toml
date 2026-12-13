@@ -1,6 +1,6 @@
 [package]
 name = "axiome"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 
 [build-dependencies]
@@ -8,7 +8,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
-tauri-plugin-updater = "2"
+base64 = "0.22"
 tauri-plugin-process = "2"
 tauri-plugin-dialog = "2"
 serde = { version = "1", features = ["derive"] }

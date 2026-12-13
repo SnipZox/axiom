@@ -8,6 +8,5 @@ $('savePseudo').onclick = () => { if (setName('pseudo2')) note('Pseudo enregistr
 document.querySelectorAll('[data-win]').forEach(b => b.onclick = safe(() => invoke('open_settings', { page: b.dataset.win })));
 const dense = () => document.body.classList.toggle('dense', $('compact').checked);
 $('compact').checked = get('compact') === 'true'; dense(); $('compact').onchange = () => { put('compact', $('compact').checked); dense() };
-$('autoUp').checked = get('autoUp') !== 'false'; $('autoUp').onchange = () => put('autoUp', $('autoUp').checked);
 $('startPage').value = get('startPage') || 'home'; $('startPage').onchange = () => put('startPage', $('startPage').value);
 if ($('startPage').value !== 'home') document.querySelector(`nav button[data-p="${$('startPage').value}"]`).click();

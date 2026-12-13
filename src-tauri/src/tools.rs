@@ -133,7 +133,7 @@ pub fn latency(host: String) -> R<(u128, u32)> {
 
 #[derive(Serialize, Deserialize, Clone, Default)]
 #[serde(default)]
-pub struct Game { name: String, exe: String, plan: Option<String>, appid: Option<String>, image: Option<String>, fav: bool, high: bool }
+pub struct Game { name: String, exe: String, plan: Option<String>, appid: Option<String>, image: Option<String>, fav: bool, high: bool, epic: Option<String> }
 
 #[tauri::command]
 pub fn games(app: AppHandle) -> Vec<Game> { data(&app, "jeux.json").ok().and_then(|p| fs::read(p).ok()).and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default() }
@@ -172,19 +172,34 @@ pub fn detect() -> Vec<Game> {
             if best.0 > 0 { found.push(Game { name, exe: best.1.display().to_string(), appid: values(&t, "appid").pop(), ..Default::default() }) }
         }
     }
-    let epic = Path::new(&env("PROGRAMDATA")).join(r"Epic\EpicGamesLauncher\Data\Manifests");
-    for f in fs::read_dir(epic).into_iter().flatten().flatten() {
-        let Some(j) = fs::read(f.path()).ok().and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok()) else { continue };
-        let (Some(name), Some(dir), Some(exe)) = (j["DisplayName"].as_str(), j["InstallLocation"].as_str(), j["LaunchExecutable"].as_str()) else { continue };
-        let exe = Path::new(dir).join(exe);
-        if exe.is_file() { found.push(Game { name: name.into(), exe: exe.display().to_string(), ..Default::default() }) }
+    let root = Path::new(&env("PROGRAMDATA")).join(r"Epic\EpicGamesLauncher\Data");
+    // Le catalogue local d'Epic (JSON en base64) contient les adresses des affiches.
+    let catalog: serde_json::Value = fs::read_to_string(root.join(r"Catalog\catcache.bin")).ok()
+        .and_then(|t| base64::Engine::decode(&base64::engine::general_purpose::STANDARD, t.trim()).ok())
+        .and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    for f in fs::read_dir(root.join("Manifests")).into_iter().flatten().flatten() {
+        let text = fs::read_to_string(f.path()).unwrap_or_default();
+        let Ok(j) = serde_json::from_str::<serde_json::Value>(text.trim_start_matches('\u{feff}')) else { continue };
+        let (Some(name), Some(dir), Some(exe), Some(app)) = (j["DisplayName"].as_str(), j["InstallLocation"].as_str(), j["LaunchExecutable"].as_str(), j["AppName"].as_str()) else { continue };
+        if exe.is_empty() || !app.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') { continue }
+        let image = catalog.as_array().and_then(|a| a.iter().find(|x| x["id"] == j["CatalogItemId"]))
+            .and_then(|x| x["keyImages"].as_array())
+            .and_then(|k| k.iter().find(|i| i["type"] == "DieselGameBoxTall"))
+            .and_then(|i| i["url"].as_str()).map(String::from);
+        found.push(Game { name: name.into(), exe: Path::new(dir).join(exe).display().to_string(), epic: Some(app.into()), image, ..Default::default() });
     }
+    found.retain(|g| g.appid.as_deref() != Some("228980")); // composants Steam, pas un jeu
     found
 }
 // Lance uniquement un jeu de la bibliothèque, puis restaure le profil d'alimentation.
 #[tauri::command]
 pub async fn play(app: AppHandle, exe: String, apply: bool) -> R<u64> {
     let game = games(app).into_iter().find(|g| g.exe == exe).ok_or("Jeu absent de la bibliothèque")?;
+    // Les jeux Epic passent par leur lanceur ; la session n'est alors pas suivie (durée 0).
+    if let Some(id) = &game.epic {
+        cmd("explorer").arg(format!("com.epicgames.launcher://apps/{id}?action=launch&silent=true")).spawn().map_err(err)?;
+        return Ok(0);
+    }
     tauri::async_runtime::spawn_blocking(move || {
         let before = plans().ok().and_then(|p| p.into_iter().find(|x| x.2)).map(|x| x.0);
         let changed = apply && game.plan.is_some();
@@ -251,4 +266,10 @@ pub fn art(path: String) -> R<String> {
 pub fn open_settings(page: String) -> R<()> {
     if !["gaming-gamemode", "display-advancedgraphics", "startupapps", "gaming-gamebar"].contains(&page.as_str()) { return Err("Page inconnue".into()); }
     cmd("explorer").arg(format!("ms-settings:{page}")).spawn().map(|_| ()).map_err(err)
+}
+
+#[tauri::command]
+pub fn open_url(url: String) -> R<()> {
+    if !url.starts_with("https://github.com/SnipZox/axiom/") { return Err("Adresse refusée".into()); }
+    cmd("explorer").arg(url).spawn().map(|_| ()).map_err(err)
 }
