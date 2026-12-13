@@ -1,10 +1,10 @@
 {
-  "version": "1.0.4",
-  "notes": "Test MAJ",
+  "version": "1.0.5",
+  "notes": "Nouveaués sur les jeux",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnZlcTdkTVE0djNkdEJiV1BjeXpZL05wMGIzUCsySFpIL0txbEJoOEFYbmEzc0wzS3pFVm5oSXN5RjFwQWZHVnkzMHRFMVNUR29iQzhaM2RWb29lM1h6bitDYnhaRmd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTc4MTI1CWZpbGU6QXhpb21lXzEuMC40X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuNApVSHh1TG5LME5KS0NVczJqZEQyblRKcTU4Z05ZQWN0MUN3TFNpTzNwWjY1SityTTdGeDkxTitBZERGbVRkeXZ0NFR3RGNWN05TbEdPNXY2bnpValFBdz09Cg==",
-      "url": "https://github.com/SnipZox/axiom/releases/download/v1.0.4/Axiome_1.0.4_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnZlcTdkTVE0dnljZHd3TUwzZjdvS0ZZVytLd1NCVE0zdTk2WjFBTGx1OURncVNxSklWcUdlQ1ROZlV2OFdkTlROQ0w2YkZ3WGQvdDF2OGpvR3J1c2t1LzBwcFB1MXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTc5NTIxCWZpbGU6QXhpb21lXzEuMC41X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuNQo5amNCRVNaZVV3bGVpcDQ1YjV5S1pmL1luYTVLTDhXZ2kxU3ZnM0ZuU1NydENGUXhFYVNPMUc0bFNtc0NDVWpzcmVtZ3pISU4wYWRjOVBzL2pVNXVBZz09Cg==",
+      "url": "https://github.com/SnipZox/axiom/releases/download/v1.0.5/Axiome_1.0.5_x64-setup.exe"
     }
   }
 }
