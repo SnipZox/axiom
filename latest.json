@@ -1,10 +1,10 @@
 {
-  "version": "1.0.6",
-  "notes": "Nouveaux thèmes : Nuit, Axiome, Océan, Braise, Sakura, Clair. Modifiez ça depuis vos paramètres !",
+  "version": "1.0.7",
+  "notes": "Mode Optimisation et sons",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnZlcTdkTVE0djRVMVdNUS9NcU0zZVFsbHhJcmgzbXYrTi8yNkYwdUFJTWNRbW4xOEZyWDBTczZVWW92QmVpZVVYcW95R2FkNWJVVGFzK0I2RHlTYUN2bTQvOCtKN1F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTg3MTc2CWZpbGU6QXhpb21lXzEuMC42X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuNgpHQVV6QmovenV4ODVaZTJNM1B4L2swb2g5YmhYcGNRSnl3M3QzcEVYUHN5TXF3UitMTlRNVmZIUk9JV3ZteHNXYjlDaG9udWFHTmlsNWE1UTV1MEtBZz09Cg==",
-      "url": "https://github.com/SnipZox/axiom/releases/download/v1.0.6/Axiome_1.0.6_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnZlcTdkTVE0djN0UngvL1puMDJBbXZKckZaOFBJYkFPSDJLOU52b0tMUzUyZmhlbExGQ1U2ZnhGckYyMVpRU1RjZzBzUTZrMGlEYUdFblczdytLMWpTbGM1RGIvSFF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTg5ODY4CWZpbGU6QXhpb21lXzEuMC43X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuNwpiUWN6aXVDbVJvRzAzNUJHWTlKVTFteGU5bnU2R1I5MkgzeVoyRUdQcWlsRGY1aVQ4eUdMNzQxZWdQaHR0RHF1ZEpEQ2lmVU1BcWIzM1JMUXBsYnBCQT09Cg==",
+      "url": "https://github.com/SnipZox/axiom/releases/download/v1.0.7/Axiome_1.0.7_x64-setup.exe"
     }
   }
 }

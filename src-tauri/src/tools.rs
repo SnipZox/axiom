@@ -46,7 +46,7 @@ pub fn processes() -> Vec<(u32, String, u64)> {
     s.refresh_processes(sysinfo::ProcessesToUpdate::All, true);
     let win = env("WINDIR").to_lowercase();
     let mut v: Vec<_> = s.processes().values()
-        .filter(|p| p.pid().as_u32() != std::process::id() && p.exe().is_some_and(|e| !win.is_empty() && !e.to_string_lossy().to_lowercase().starts_with(&win)))
+        .filter(|p| p.pid().as_u32() != std::process::id() && !["msedgewebview2.exe", "sensors.exe", "axiome.exe"].contains(&p.name().to_string_lossy().to_lowercase().as_str()) && p.exe().is_some_and(|e| !win.is_empty() && !e.to_string_lossy().to_lowercase().starts_with(&win)))
         .map(|p| (p.pid().as_u32(), p.name().to_string_lossy().into_owned(), p.memory())).collect();
     v.sort_by(|a, b| b.2.cmp(&a.2));
     v.truncate(60);
@@ -172,7 +172,7 @@ pub fn detect() -> Vec<Game> {
             if best.0 > 0 { found.push(Game { name, exe: best.1.display().to_string(), appid: values(&t, "appid").pop(), ..Default::default() }) }
         }
     }
-    let root = Path::new(&env("PROGRAMDATA")).join(r"Epic\EpicGamesLauncher\Data");
+    let root = epic_data();
     // Le catalogue local d'Epic (JSON en base64) contient les adresses des affiches.
     let catalog: serde_json::Value = fs::read_to_string(root.join(r"Catalog\catcache.bin")).ok()
         .and_then(|t| base64::Engine::decode(&base64::engine::general_purpose::STANDARD, t.trim()).ok())
@@ -180,13 +180,20 @@ pub fn detect() -> Vec<Game> {
     for f in fs::read_dir(root.join("Manifests")).into_iter().flatten().flatten() {
         let text = fs::read_to_string(f.path()).unwrap_or_default();
         let Ok(j) = serde_json::from_str::<serde_json::Value>(text.trim_start_matches('\u{feff}')) else { continue };
-        let (Some(name), Some(dir), Some(exe), Some(app)) = (j["DisplayName"].as_str(), j["InstallLocation"].as_str(), j["LaunchExecutable"].as_str(), j["AppName"].as_str()) else { continue };
-        if exe.is_empty() || !app.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') { continue }
+        let (Some(name), Some(dir), Some(app)) = (j["DisplayName"].as_str(), j["InstallLocation"].as_str(), j["AppName"].as_str()) else { continue };
+        let exe = j["LaunchExecutable"].as_str().unwrap_or_default();
+        if !app.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') { continue }
         let image = catalog.as_array().and_then(|a| a.iter().find(|x| x["id"] == j["CatalogItemId"]))
             .and_then(|x| x["keyImages"].as_array())
             .and_then(|k| k.iter().find(|i| i["type"] == "DieselGameBoxTall"))
             .and_then(|i| i["url"].as_str()).map(String::from);
         found.push(Game { name: name.into(), exe: Path::new(dir).join(exe).display().to_string(), epic: Some(app.into()), image, ..Default::default() });
+    }
+    // Jeux présents dans la liste d'installation mais sans manifeste lisible.
+    for (app, dir) in epic_installed() {
+        if found.iter().any(|g| g.epic.as_deref() == Some(app.as_str())) || app.starts_with("UE_") || !app.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') { continue }
+        let name = Path::new(&dir).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| app.clone());
+        found.push(Game { name, exe: dir, epic: Some(app), ..Default::default() });
     }
     found.retain(|g| g.appid.as_deref() != Some("228980")); // composants Steam, pas un jeu
     found
@@ -284,4 +291,35 @@ pub fn stop_sensors(stop: bool) {
         let _ = h.child.kill();
         let _ = h.child.wait();
     }
+}
+
+fn epic_data() -> PathBuf {
+    run("reg", &["query", r"HKLM\SOFTWARE\WOW6432Node\Epic Games\EpicGamesLauncher", "/v", "AppDataPath"]).ok()
+        .and_then(|o| o.split_once("REG_SZ").map(|x| PathBuf::from(x.1.trim())))
+        .unwrap_or_else(|| Path::new(&env("PROGRAMDATA")).join(r"Epic\EpicGamesLauncher\Data"))
+}
+// Deuxième source : la liste des installations tenue par Epic.
+fn epic_installed() -> Vec<(String, String)> {
+    let file = Path::new(&env("PROGRAMDATA")).join(r"Epic\UnrealEngineLauncher\LauncherInstalled.dat");
+    let text = fs::read_to_string(file).unwrap_or_default();
+    let j: serde_json::Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).unwrap_or_default();
+    j["InstallationList"].as_array().into_iter().flatten()
+        .filter_map(|x| Some((x["AppName"].as_str()?.to_string(), x["InstallLocation"].as_str()?.to_string()))).collect()
+}
+#[tauri::command(async)]
+pub fn epic_diag() -> String {
+    let dir = epic_data().join("Manifests");
+    let manifests = fs::read_dir(&dir).into_iter().flatten().flatten().filter(|f| f.path().extension().is_some_and(|x| x == "item")).count();
+    format!("Dossier : {} ({}), manifestes : {manifests}, liste d'installation : {} entrée(s)", dir.display(), if dir.is_dir() { "trouvé" } else { "absent" }, epic_installed().len())
+}
+
+#[derive(Serialize)]
+pub struct Pc { os: String, name: String, cpu: String, threads: usize, ram: u64, uptime: u64 }
+#[tauri::command(async)]
+pub fn pc_info() -> Pc {
+    let mut s = sysinfo::System::new();
+    s.refresh_cpu_all();
+    s.refresh_memory();
+    Pc { os: sysinfo::System::long_os_version().unwrap_or_default(), name: sysinfo::System::host_name().unwrap_or_default(),
+        cpu: s.cpus().first().map(|c| c.brand().to_string()).unwrap_or_default(), threads: s.cpus().len(), ram: s.total_memory(), uptime: sysinfo::System::uptime() }
 }

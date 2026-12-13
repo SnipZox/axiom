@@ -93,7 +93,8 @@ $('detect').onclick = safe(async () => {
   }
   if (fresh.length && await ask(`Ajouter ${fresh.length} jeux ?\n${fresh.slice(0, 15).map(g => g.name).join('\n')}`)) list.push(...fresh);
   await invoke('save_games', { list }); library();
-  note(`Détectés : ${found.filter(g => !g.epic).length} Steam, ${found.filter(g => g.epic).length} Epic.`);
+  const epic = found.filter(g => g.epic).length;
+  note(`Détectés : ${found.length - epic} Steam, ${epic} Epic.` + (epic ? '' : ' Diagnostic Epic : ' + await invoke('epic_diag')));
 });
 $('folder').onclick = safe(async () => {
   const path = await dlg.open({ directory: true }); if (!path) return;
