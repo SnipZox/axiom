@@ -1,0 +1,3 @@
+{ "name": "axiome", "version": "1.0.1", "private": true,
+  "scripts": { "dev": "tauri dev", "build": "tauri build" },
+  "devDependencies": { "@tauri-apps/cli": "^2" } }

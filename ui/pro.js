@@ -1,0 +1,13 @@
+const get = k => { try { return localStorage.getItem(k) } catch { return null } };
+const put = (k, v) => { try { localStorage.setItem(k, v) } catch {} };
+const greet = name => { $('hello').textContent = name ? `BONJOUR, ${name.toUpperCase()}.` : 'BONJOUR.'; $('pseudo2').value = name || '' };
+const setName = id => { const n = $(id).value.trim(); if (!n) return false; put('pseudo', n); greet(n); $('welcome').hidden = true; return true };
+greet(get('pseudo')); $('welcome').hidden = !!get('pseudo');
+$('ok').onclick = () => setName('pseudo'); $('pseudo').onkeydown = e => { if (e.key === 'Enter') setName('pseudo') };
+$('savePseudo').onclick = () => { if (setName('pseudo2')) note('Pseudo enregistré.') };
+document.querySelectorAll('[data-win]').forEach(b => b.onclick = safe(() => invoke('open_settings', { page: b.dataset.win })));
+const dense = () => document.body.classList.toggle('dense', $('compact').checked);
+$('compact').checked = get('compact') === 'true'; dense(); $('compact').onchange = () => { put('compact', $('compact').checked); dense() };
+$('autoUp').checked = get('autoUp') !== 'false'; $('autoUp').onchange = () => put('autoUp', $('autoUp').checked);
+$('startPage').value = get('startPage') || 'home'; $('startPage').onchange = () => put('startPage', $('startPage').value);
+if ($('startPage').value !== 'home') document.querySelector(`nav button[data-p="${$('startPage').value}"]`).click();
