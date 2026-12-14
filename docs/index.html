@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axiome : application gratuite pour gérer son PC et ses jeux sous Windows</title>
+<meta name="description" content="Axiome réunit tes jeux Steam et Epic, le nettoyage, les mesures de ton PC et un test de connexion. Gratuit pour Windows 10 et 11.">
+<link rel="canonical" href="https://snipzox.github.io/axiom/">
+<meta property="og:title" content="Axiome, ton PC et tes jeux au même endroit"><meta property="og:description" content="Application gratuite pour Windows."><meta property="og:image" content="https://snipzox.github.io/axiom/logo.png"><meta property="og:url" content="https://snipzox.github.io/axiom/">
+<link rel="icon" href="logo.png">
+<style>
+:root{color-scheme:dark;--bg:#08071c;--card:#14122f;--line:#2b2760;--muted:#b4b0dc;--warm:#ff9ed8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f3f1ff;font:17px/1.65 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.blob{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.28;z-index:-1;animation:float 16s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(12vw,10vh) scale(1.15)}}
+nav,section,footer{max-width:1000px;margin:auto;padding:20px}nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav img{width:40px}nav b{margin-right:auto}a{color:#9fc0ff}nav a{color:var(--muted);text-decoration:none}
+header{text-align:center;padding:60px 20px}header img{width:150px;animation:bob 4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-14px)}}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.1;margin:20px auto;max-width:800px}h1 span{background:linear-gradient(90deg,#46b4ff,#c65cff,var(--warm),#46b4ff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}@keyframes shine{to{background-position:300%}}
+h2{font-size:clamp(26px,4vw,36px);text-align:center}h3{margin:0 0 4px;font-size:19px}p{color:var(--muted)}
+.btn{display:inline-block;background:linear-gradient(90deg,#1d8bff,#b038ff);color:#fff;font-weight:700;padding:16px 38px;border-radius:50px;text-decoration:none;box-shadow:0 10px 40px #7a3cff66;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-4px);box-shadow:0 18px 50px #7a3cff99}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card,details,li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}.card{transition:transform .3s,border-color .3s}.card:hover{transform:translateY(-6px);border-color:#8b6cff}.card i{font-style:normal;font-size:34px}
+ol{list-style:none;padding:0;display:grid;gap:14px}li{display:flex;gap:18px}li>b{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1d8bff,#b038ff)}li p{margin:0}
+figure{margin:16px 0}figure img{width:100%;border-radius:18px;border:1px solid var(--line)}figcaption{text-align:center;color:var(--muted)}
+details{margin-bottom:12px}summary{cursor:pointer;font-weight:600}footer{text-align:center;font-size:14px;color:var(--muted)}
+.js .rv{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s,transform .3s}.js .rv.on{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;translate:none}}
+</style></head><body>
+<div class="blob" style="background:#1d6bff;top:-12vmax;left:-14vmax"></div><div class="blob" style="background:#b038ff;bottom:-16vmax;right:-12vmax;animation-delay:-8s"></div>
+<nav><img src="logo.png" alt=""><b>Axiome</b><a href="#fonctions">Fonctions</a><a href="#comment">Comment ça marche</a><a href="#faq">Questions</a></nav>
+<header><img src="logo.png" alt="Logo de l’application Axiome"><h1>Ton PC et tes jeux, <span>au même endroit</span></h1>
+<p>Bienvenue ! Axiome t’aide à garder ton PC en ordre et à lancer tes jeux, simplement.</p>
+<a class="btn dl" href="https://github.com/SnipZox/axiom/releases/latest">Télécharger gratuitement</a><p class="ver">Pour Windows 10 et 11 (64 bits)</p></header>
+<section id="fonctions"><h2>Tout ce qu’il te faut</h2><div class="grid"><article class="card rv"><i>🎮</i><h3>Tes jeux réunis</h3><p>Une bibliothèque en affiches, avec détection Steam et Epic et un bouton Jouer.</p></article><article class="card rv"><i>⚡</i><h3>Mode Optimisation</h3><p>Tu choisis quoi fermer et le profil d’alimentation. Tu confirmes avant tout changement.</p></article><article class="card rv"><i>🧹</i><h3>Un PC plus propre</h3><p>Vois les fichiers temporaires avant de les supprimer et repère les gros dossiers.</p></article><article class="card rv"><i>📊</i><h3>Tout en direct</h3><p>Processeur, mémoire, carte graphique et températures quand ton matériel les fournit.</p></article><article class="card rv"><i>🚀</i><h3>Test de connexion</h3><p>Ping, réception et envoi avec une jauge animée.</p></article><article class="card rv"><i>🎨</i><h3>À ton image</h3><p>Six thèmes, des effets sonores et ton pseudo à l’accueil.</p></article></div></section>
+<section id="apercu"><h2>Aperçu</h2><figure class="rv"><img src="capture-accueil.png" alt="Écran d’accueil d’Axiome" onerror="this.closest('section').hidden=true"><figcaption>L’accueil</figcaption></figure><figure class="rv"><img src="capture-jeux.png" alt="Bibliothèque de jeux d’Axiome" onerror="this.parentElement.hidden=true"><figcaption>La bibliothèque de jeux</figcaption></figure></section>
+<section id="comment"><h2>Comment ça marche</h2><ol><li class="rv"><b>1</b><div><h3>Télécharge</h3><p>Clique sur le bouton et récupère le fichier qui finit par « setup.exe ».</p></div></li><li class="rv"><b>2</b><div><h3>Installe</h3><p>Ouvre le fichier. Si Windows affiche un avertissement, c’est que l’installeur n’est pas encore signé : vérifie qu’il vient bien de cette page.</p></div></li><li class="rv"><b>3</b><div><h3>Choisis ton pseudo</h3><p>Axiome te le demande au premier lancement. Tu pourras le changer dans les paramètres.</p></div></li><li class="rv"><b>4</b><div><h3>Ajoute tes jeux</h3><p>Dans l’onglet Jeux, lance la détection Steam et Epic ou ajoute un jeu à la main.</p></div></li><li class="rv"><b>5</b><div><h3>Profite</h3><p>Quand une nouvelle version sort, Axiome te propose de l’installer.</p></div></li></ol></section>
+<section id="faq"><h2>Questions fréquentes</h2><details class="rv"><summary>Axiome est-il gratuit ?</summary><p>Oui, Axiome est gratuit.</p></details><details class="rv"><summary>Est-ce que ça augmente mes FPS ?</summary><p>Pas forcément. Le gain dépend de ton PC et du jeu : compare tes FPS avant et après.</p></details><details class="rv"><summary>Mes fichiers sont-ils en sécurité ?</summary><p>Le nettoyage vise les fichiers temporaires de plus de 24 heures et demande une confirmation. La suppression est définitive.</p></details><details class="rv"><summary>Pourquoi certaines températures manquent ?</summary><p>Celles du processeur et les ventilateurs demandent le pilote PawnIO et les droits administrateur. Certains PC ne les fournissent pas.</p></details><details class="rv"><summary>Que deviennent mes données ?</summary><p>Il n’y a ni compte ni télémétrie. Axiome contacte GitHub pour les mises à jour, Steam et Epic pour les affiches et, à ta demande, Cloudflare ou l’hôte que tu testes.</p></details></section>
+<section style="text-align:center"><h2>Prêt à essayer ?</h2><a class="btn dl" href="https://github.com/SnipZox/axiom/releases/latest">Télécharger Axiome</a></section>
+<footer>Capteurs : <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor">LibreHardwareMonitor</a> (MPL-2.0). Une question ou un bug ? <a href="https://github.com/SnipZox/axiom/issues">Écris-nous ici</a>.</footer>
+<script>
+document.documentElement.classList.add('js');
+const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target) } }));
+document.querySelectorAll('.rv').forEach(e => seen.observe(e));
+fetch('https://api.github.com/repos/SnipZox/axiom/releases/latest').then(r => r.json()).then(r => {
+  const exe = r.assets?.find(a => a.name.endsWith('setup.exe')); if (!exe) return;
+  document.querySelectorAll('.dl').forEach(a => a.href = exe.browser_download_url);
+  document.querySelector('.ver').textContent = `Version ${r.tag_name.replace(/^v/, '')} pour Windows 10 et 11 (64 bits)`;
+}).catch(() => {});
+</script></body></html>

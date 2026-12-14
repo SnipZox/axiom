@@ -1,10 +1,10 @@
 {
-  "version": "1.0.7",
-  "notes": "Mode Optimisation et sons",
+  "version": "1.0.8",
+  "notes": "Détection Epic",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnZlcTdkTVE0djN0UngvL1puMDJBbXZKckZaOFBJYkFPSDJLOU52b0tMUzUyZmhlbExGQ1U2ZnhGckYyMVpRU1RjZzBzUTZrMGlEYUdFblczdytLMWpTbGM1RGIvSFF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTg5ODY4CWZpbGU6QXhpb21lXzEuMC43X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuNwpiUWN6aXVDbVJvRzAzNUJHWTlKVTFteGU5bnU2R1I5MkgzeVoyRUdQcWlsRGY1aVQ4eUdMNzQxZWdQaHR0RHF1ZEpEQ2lmVU1BcWIzM1JMUXBsYnBCQT09Cg==",
-      "url": "https://github.com/SnipZox/axiom/releases/download/v1.0.7/Axiome_1.0.7_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnZlcTdkTVE0ditBckdJdkI3dkx6c0xJWjR1bWJPYXIyNS9kZURKMkdMNG9SNVBiYXFjK05CUDZZN1puRFYzMlQ0UUdMZ0toZDQzbS9NNzVTY1pHWUV1Vyt5Q2lTRUFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mjc3ODM3CWZpbGU6QXhpb21lXzEuMC44X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuOApSZ0k1dC85WGpPQzdhR2NDVXN2eXNyakxOankvRHhBbHUvY0tzTDFhZ0xZTXhWK1BmN2JOWTN5TzV1clY5VkNEUkFadjJwSFNFbVlHYzR4Qk1welNEZz09Cg==",
+      "url": "https://github.com/SnipZox/axiom/releases/download/v1.0.8/Axiome_1.0.8_x64-setup.exe"
     }
   }
 }

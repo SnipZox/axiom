@@ -1,6 +1,6 @@
 {
   "productName": "Axiome",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "identifier": "fr.axiome.desktop",
   "build": {
     "frontendDist": "../ui"

@@ -195,6 +195,29 @@ pub fn detect() -> Vec<Game> {
         let name = Path::new(&dir).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| app.clone());
         found.push(Game { name, exe: dir, epic: Some(app), ..Default::default() });
     }
+    // Dernier recours : les dossiers de jeux marqués par Epic (.egstore), sur tous les disques.
+    for drive in 'C'..='Z' {
+        for base in ["Program Files\\Epic Games", "Epic Games", "Games\\Epic Games"] {
+            for dir in fs::read_dir(format!("{drive}:\\{base}")).into_iter().flatten().flatten().map(|e| e.path()) {
+                if !dir.join(".egstore").is_dir() { continue }
+                let prefix = dir.display().to_string().to_lowercase() + "\\";
+                if found.iter().any(|g| g.exe.to_lowercase().starts_with(&prefix)) { continue }
+                // Un exécutable à la racine du jeu est préféré ; sinon le plus gros.
+                let mut best = (0, PathBuf::new());
+                biggest_exe(&dir, 4, &mut best);
+                if best.0 == 0 { biggest_exe(&dir, 0, &mut best); }
+                if best.0 == 0 { continue }
+                let folder = dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                let name = match folder.as_str() {
+                    "FallGuys" => "Fall Guys".into(),
+                    "TRDeliveryService" => "Totally Reliable Delivery Service".into(),
+                    f if f.starts_with("CrosshairV2") => "Crosshair V2".into(),
+                    _ => folder,
+                };
+                found.push(Game { name, exe: best.1.display().to_string(), ..Default::default() });
+            }
+        }
+    }
     found.retain(|g| g.appid.as_deref() != Some("228980")); // composants Steam, pas un jeu
     found
 }
