@@ -1,0 +1,58 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Axiome.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Axiome!
+        Please provide as much detail as possible.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Clearly describe the problem.
+      placeholder: What happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Explain how to reproduce the bug.
+      placeholder: |
+        1. Open Axiome
+        2. Navigate to...
+        3. Click...
+        4. The bug appears.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Axiome Version
+      placeholder: e.g. 0.1.0
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows Version
+      placeholder: e.g. Windows 11 24H2
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or Logs
+      description: Add screenshots or logs if available.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have checked that this bug has not already been reported.
+          required: true
