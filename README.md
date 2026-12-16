@@ -1,55 +1,102 @@
 # AXIOME
 
-### The next generation of PC gaming optimization.
+<h1 align="center">AXIOME</h1>
 
-Axiome is an open-source Windows application focused on PC optimization, system management and gaming performance.
+<p align="center">
+  <strong>Take control of your PC.</strong>
+  <br>
+  A modern open-source Windows application built for gamers.
+</p>
 
-Our goal is to make PC optimization easier, more accessible and more understandable for everyone.
+<p align="center">
+  <img src="assets/axiome-banner.png" alt="Axiome Banner" width="800">
+</p>
 
-## 🎯 Our Vision
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Windows-blue?style=for-the-badge">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Open%20Source-Yes-purple?style=for-the-badge">
+</p>
 
-We believe every PC user should have access to useful tools to understand and manage their computer.
+---
 
-Axiome aims to bring essential PC management and gaming optimization tools together in one modern, intuitive application.
+## About Axiome
 
-## ✨ Project Goals
+**Axiome** is an open-source Windows application designed to bring PC optimization, system monitoring and gaming management together in one modern interface.
 
-- **PC Optimization** – Make system optimization more accessible.
-- **Gaming Experience** – Build tools dedicated to PC gamers.
-- **System Monitoring** – Help users understand their computer.
-- **Modern Interface** – Provide a clean and intuitive experience.
-- **Open Source** – Allow developers to explore, contribute and improve the project.
+Our mission is to make PC optimization accessible to everyone, from casual gamers to advanced users.
 
-## 🖥️ Technology
+We aim to build a reliable, powerful and user-friendly platform that evolves alongside its community.
 
-Axiome is built using:
+## Features
 
-- Tauri
-- Rust
-- JavaScript
-- HTML & CSS
-- C#
+### PC Optimization
+Tools designed to help users manage and optimize their Windows systems.
 
-## 📦 Installation
+### System Monitoring
+Hardware information and system performance monitoring.
 
-Visit the GitHub Releases section to find available versions and installation packages.
+### Gaming Experience
+Dedicated tools and features designed for PC gamers.
 
-## 🤝 Contributions
+### Modern Interface
+A clean, intuitive and continuously evolving user experience.
 
-Axiome is an open-source project.
+*Features are under development and availability may vary between versions.*
 
-Developers are welcome to explore the source code, report issues and contribute to its development.
+## Technology Stack
 
-## 🚀 Roadmap
+| Technology | Purpose |
+|---|---|
+| Rust | Core system |
+| Tauri | Windows desktop framework |
+| JavaScript | Application logic |
+| HTML & CSS | User interface |
 
-Axiome is actively evolving. Our ambition is to continuously improve its features, performance, stability and user experience.
+## Project Structure
 
-## 📄 Documentation
+The project is organized into several components:
 
-For development instructions, compilation and publishing, see [LISEZMOI.md](LISEZMOI.md).
+- `src-tauri/` — Desktop application backend.
+- `ui/` — User interface.
+- `sensors/` — Hardware monitoring components.
+- `scripts/` — Development and build scripts.
+- `docs/` — Project documentation.
 
-## 👨‍💻 Created by SnipZox
+## Roadmap
 
-Axiome is an independent project developed with the ambition of building a complete and accessible PC gaming optimization platform.
+Follow the development of Axiome:
 
-**A better PC experience starts with Axiome.**
+[View the Development Roadmap](ROADMAP.md)
+
+## Installation
+
+Visit the GitHub Releases page to discover available builds.
+
+[GitHub Releases](https://github.com/SnipZox/axiom/releases)
+
+## Contributing
+
+Axiome welcomes contributions from developers and enthusiasts.
+
+Read our [Contributing Guidelines](CONTRIBUTING.md) to learn how to participate.
+
+## Security
+
+For security concerns, please consult our [Security Policy](SECURITY.md).
+
+## License
+
+Axiome is distributed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
+
+---
+
+<p align="center">
+  <strong>AXIOME</strong>
+  <br>
+  Built by SnipZox.
+  <br>
+  <em>Open source. Built for gamers.</em>
+</p>
