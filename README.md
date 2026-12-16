@@ -28,6 +28,16 @@ Our mission is to make PC optimization accessible to everyone, from casual gamer
 
 We aim to build a reliable, powerful and user-friendly platform that evolves alongside its community.
 
+## Screenshots
+
+### Main Dashboard
+
+Get an overview of your PC with hardware information, system statistics and quick access to Axiome's main tools.
+
+<p align="center">
+  <img src="assets/screenshots/dashboard.png" alt="Axiome Main Dashboard" width="900">
+</p>
+
 ## Features
 
 ### PC Optimization
